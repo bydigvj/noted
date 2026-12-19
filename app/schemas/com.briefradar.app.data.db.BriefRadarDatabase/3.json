@@ -1,0 +1,542 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 3,
+    "identityHash": "14eb718bbdfcb29cbd710684d8a16cb7",
+    "entities": [
+      {
+        "tableName": "raw_notifications",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `dedupKey` TEXT NOT NULL, `sbnKey` TEXT NOT NULL, `packageName` TEXT NOT NULL, `chatKey` TEXT NOT NULL, `chatTitle` TEXT NOT NULL, `sender` TEXT NOT NULL, `text` TEXT NOT NULL, `isGroup` INTEGER NOT NULL, `postedAt` INTEGER NOT NULL, `processState` TEXT NOT NULL, `stage1Score` REAL NOT NULL, `stage1HintBucket` TEXT)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "dedupKey",
+            "columnName": "dedupKey",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sbnKey",
+            "columnName": "sbnKey",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "packageName",
+            "columnName": "packageName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "chatKey",
+            "columnName": "chatKey",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "chatTitle",
+            "columnName": "chatTitle",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sender",
+            "columnName": "sender",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "text",
+            "columnName": "text",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isGroup",
+            "columnName": "isGroup",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "postedAt",
+            "columnName": "postedAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "processState",
+            "columnName": "processState",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "stage1Score",
+            "columnName": "stage1Score",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "stage1HintBucket",
+            "columnName": "stage1HintBucket",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_raw_notifications_dedupKey",
+            "unique": true,
+            "columnNames": [
+              "dedupKey"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_raw_notifications_dedupKey` ON `${TABLE_NAME}` (`dedupKey`)"
+          },
+          {
+            "name": "index_raw_notifications_processState_postedAt",
+            "unique": false,
+            "columnNames": [
+              "processState",
+              "postedAt"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_raw_notifications_processState_postedAt` ON `${TABLE_NAME}` (`processState`, `postedAt`)"
+          },
+          {
+            "name": "index_raw_notifications_packageName_chatKey_postedAt",
+            "unique": false,
+            "columnNames": [
+              "packageName",
+              "chatKey",
+              "postedAt"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_raw_notifications_packageName_chatKey_postedAt` ON `${TABLE_NAME}` (`packageName`, `chatKey`, `postedAt`)"
+          }
+        ]
+      },
+      {
+        "tableName": "brief_items",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `bucket` TEXT NOT NULL, `summary` TEXT NOT NULL, `originalQuote` TEXT NOT NULL, `sourceApp` TEXT NOT NULL, `chatKey` TEXT NOT NULL, `chatTitle` TEXT NOT NULL, `sender` TEXT NOT NULL, `timePhrase` TEXT, `dueAtEpoch` INTEGER, `extractedLocation` TEXT, `estimatedMinutes` INTEGER NOT NULL, `scheduledStartMillis` INTEGER, `relatedCount` INTEGER NOT NULL, `keepBothOnConflict` INTEGER NOT NULL, `confidence` REAL NOT NULL, `inferenceTier` TEXT NOT NULL, `itemFingerprint` TEXT NOT NULL, `status` TEXT NOT NULL, `snoozeUntil` INTEGER, `isImportant` INTEGER NOT NULL, `urgencyLabel` TEXT, `eventStartMillis` INTEGER, `reminderMuted` INTEGER NOT NULL, `isCompleted` INTEGER NOT NULL, `isGroupChat` INTEGER NOT NULL, `createdAt` INTEGER NOT NULL, `updatedAt` INTEGER NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "bucket",
+            "columnName": "bucket",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "summary",
+            "columnName": "summary",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "originalQuote",
+            "columnName": "originalQuote",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sourceApp",
+            "columnName": "sourceApp",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "chatKey",
+            "columnName": "chatKey",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "chatTitle",
+            "columnName": "chatTitle",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sender",
+            "columnName": "sender",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "timePhrase",
+            "columnName": "timePhrase",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "dueAtEpoch",
+            "columnName": "dueAtEpoch",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "extractedLocation",
+            "columnName": "extractedLocation",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "estimatedMinutes",
+            "columnName": "estimatedMinutes",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "scheduledStartMillis",
+            "columnName": "scheduledStartMillis",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "relatedCount",
+            "columnName": "relatedCount",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "keepBothOnConflict",
+            "columnName": "keepBothOnConflict",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "confidence",
+            "columnName": "confidence",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "inferenceTier",
+            "columnName": "inferenceTier",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "itemFingerprint",
+            "columnName": "itemFingerprint",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "status",
+            "columnName": "status",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "snoozeUntil",
+            "columnName": "snoozeUntil",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "isImportant",
+            "columnName": "isImportant",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "urgencyLabel",
+            "columnName": "urgencyLabel",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "eventStartMillis",
+            "columnName": "eventStartMillis",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "reminderMuted",
+            "columnName": "reminderMuted",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isCompleted",
+            "columnName": "isCompleted",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isGroupChat",
+            "columnName": "isGroupChat",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "createdAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAt",
+            "columnName": "updatedAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_brief_items_itemFingerprint",
+            "unique": true,
+            "columnNames": [
+              "itemFingerprint"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_brief_items_itemFingerprint` ON `${TABLE_NAME}` (`itemFingerprint`)"
+          },
+          {
+            "name": "index_brief_items_status_scheduledStartMillis_dueAtEpoch",
+            "unique": false,
+            "columnNames": [
+              "status",
+              "scheduledStartMillis",
+              "dueAtEpoch"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_brief_items_status_scheduledStartMillis_dueAtEpoch` ON `${TABLE_NAME}` (`status`, `scheduledStartMillis`, `dueAtEpoch`)"
+          },
+          {
+            "name": "index_brief_items_chatKey_createdAt",
+            "unique": false,
+            "columnNames": [
+              "chatKey",
+              "createdAt"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_brief_items_chatKey_createdAt` ON `${TABLE_NAME}` (`chatKey`, `createdAt`)"
+          },
+          {
+            "name": "index_brief_items_isImportant_isCompleted_eventStartMillis",
+            "unique": false,
+            "columnNames": [
+              "isImportant",
+              "isCompleted",
+              "eventStartMillis"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_brief_items_isImportant_isCompleted_eventStartMillis` ON `${TABLE_NAME}` (`isImportant`, `isCompleted`, `eventStartMillis`)"
+          }
+        ]
+      },
+      {
+        "tableName": "chat_rules",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`chatKey` TEXT NOT NULL, `packageName` TEXT NOT NULL, `displayTitle` TEXT NOT NULL, `isMuted` INTEGER NOT NULL, `noiseCount` INTEGER NOT NULL, `usefulCount` INTEGER NOT NULL, `updatedAt` INTEGER NOT NULL, PRIMARY KEY(`chatKey`))",
+        "fields": [
+          {
+            "fieldPath": "chatKey",
+            "columnName": "chatKey",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "packageName",
+            "columnName": "packageName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "displayTitle",
+            "columnName": "displayTitle",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isMuted",
+            "columnName": "isMuted",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "noiseCount",
+            "columnName": "noiseCount",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "usefulCount",
+            "columnName": "usefulCount",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAt",
+            "columnName": "updatedAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "chatKey"
+          ]
+        }
+      },
+      {
+        "tableName": "self_profile",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `displayName` TEXT NOT NULL, `aliasesCsv` TEXT NOT NULL, `emailsCsv` TEXT NOT NULL, `enabledPackagesCsv` TEXT NOT NULL, `morningHour` INTEGER NOT NULL, `morningMinute` INTEGER NOT NULL, `eveningHour` INTEGER NOT NULL, `eveningMinute` INTEGER NOT NULL, `preferTierB` INTEGER NOT NULL, `onboardingComplete` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "displayName",
+            "columnName": "displayName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "aliasesCsv",
+            "columnName": "aliasesCsv",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "emailsCsv",
+            "columnName": "emailsCsv",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "enabledPackagesCsv",
+            "columnName": "enabledPackagesCsv",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "morningHour",
+            "columnName": "morningHour",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "morningMinute",
+            "columnName": "morningMinute",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "eveningHour",
+            "columnName": "eveningHour",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "eveningMinute",
+            "columnName": "eveningMinute",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "preferTierB",
+            "columnName": "preferTierB",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "onboardingComplete",
+            "columnName": "onboardingComplete",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "processing_telemetry",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `timestamp` INTEGER NOT NULL, `capturedCount` INTEGER NOT NULL, `stage0DroppedCount` INTEGER NOT NULL, `stage1DroppedCount` INTEGER NOT NULL, `aiProcessedBursts` INTEGER NOT NULL, `tierUsed` TEXT NOT NULL, `durationMs` INTEGER NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "timestamp",
+            "columnName": "timestamp",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "capturedCount",
+            "columnName": "capturedCount",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "stage0DroppedCount",
+            "columnName": "stage0DroppedCount",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "stage1DroppedCount",
+            "columnName": "stage1DroppedCount",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "aiProcessedBursts",
+            "columnName": "aiProcessedBursts",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tierUsed",
+            "columnName": "tierUsed",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "durationMs",
+            "columnName": "durationMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        }
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '14eb718bbdfcb29cbd710684d8a16cb7')"
+    ]
+  }
+}

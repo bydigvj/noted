@@ -1,0 +1,11 @@
+<resources>
+    <style name="Theme.BriefRadar" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#FF000000</item>
+    </style>
+
+    <style name="Theme.Noted.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">#FF000000</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.BriefRadar</item>
+    </style>
+</resources>

@@ -1,0 +1,11 @@
+<resources>
+    <style name="Theme.BriefRadar" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#FFF2F2F2</item>
+    </style>
+
+    <style name="Theme.Noted.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">#FFF2F2F2</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_mark_light</item>
+        <item name="postSplashScreenTheme">@style/Theme.BriefRadar</item>
+    </style>
+</resources>

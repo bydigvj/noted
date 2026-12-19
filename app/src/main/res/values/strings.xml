@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Noted</string>
+    <string name="listener_service_label">Noted Listener</string>
+    <string name="tile_assistant_label">Noted</string>
+    <string name="widget_list_description">Noted tasks, deadlines, and reminders list</string>
+    <string name="widget_flow_description">Noted brief pulse, reminders, and quick actions</string>
+    <string name="widget_reminders_description">Noted personal reminders checklist with quick add</string>
+</resources>

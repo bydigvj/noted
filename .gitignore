@@ -1,0 +1,23 @@
+# Gradle & Kotlin
+.gradle/
+.kotlin/
+**/build/
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+.navigation/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Local config & signing secrets
+local.properties
+keystore.properties
+*.jks
+*.keystore
+
+# OS junk
+.DS_Store
+Thumbs.db
+app/release/
