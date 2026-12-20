@@ -2,6 +2,15 @@
 
 **Noted** is an offline-first Android personal assistant and notification triage app built in native Kotlin and Jetpack Compose with a Nothing OS–inspired light/dark UI. It passively captures incoming messaging/email notifications, extracts tasks, deadlines, and plans in English and Hinglish locally on-device, and turns them into a daily schedule with local reminders, direct reply drafts, and Glance home-screen widgets.
 
+## Showcase
+
+| | |
+| :---: | :---: |
+| ![Daily Brief](screenshots/01_Daily_Brief.png) | ![Schedule](screenshots/02_Schedule.png) |
+| ![Priority Radar](screenshots/03_Priority_Radar.png) | ![Smart Reminders](screenshots/04_Smart_Reminders.png) |
+| ![Noise Filter](screenshots/05_Noise_Filter.png) | ![Monitored Apps](screenshots/06_Monitored_Apps.png) |
+| ![Private On-Device AI](screenshots/07_Private_On_Device_AI.png) | ![Routine Settings](screenshots/08_Routine_Settings.png) |
+
 ## Key Features
 
 - **100% On-Device Capture & Extraction (`NotificationListenerService` + Room):**
