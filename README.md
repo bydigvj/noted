@@ -7,10 +7,13 @@
 | | |
 | :---: | :---: |
 | ![Daily Brief](screenshots/01_Daily_Brief.png) | ![Schedule](screenshots/02_Schedule.png) |
-| ![Priority Radar](screenshots/03_Priority_Radar.png) | ![Smart Reminders](screenshots/04_Smart_Reminders.png) |
-| ![Noise Filter](screenshots/05_Noise_Filter.png) | ![Monitored Apps](screenshots/06_Monitored_Apps.png) |
-| ![Private On-Device AI](screenshots/07_Private_On_Device_AI.png) | ![Routine Settings](screenshots/08_Routine_Settings.png) |
+| ![Light Mode](screenshots/03_Light_Mode.png) | ![Direct Reply](screenshots/04_Direct_Reply.png) |
+| ![Assistant Commands](screenshots/05_Assistant_Commands.png) | ![AI Reply Drafts](screenshots/06_AI_Reply_Drafts.png) |
+| ![Home Widgets](screenshots/07_Home_Widgets.png) | ![Priority Radar](screenshots/08_Priority_Radar.png) |
+| ![Noise Filter](screenshots/09_Noise_Filter.png) | ![Monitored Apps](screenshots/10_Monitored_Apps.png) |
+| ![Private On-Device AI](screenshots/11_Private_On_Device_AI.png) | ![Early Access & AI Tip](screenshots/12_Early_Access_And_AI_Tip.png) |
 
+> **Note:** Noted is still in active development (early beta). For noticeably better reply drafts, Hinglish understanding, and multi-message accuracy, open **Profile & AI** inside the app and download the **Enhanced AI (Qwen2.5 1.5B)** option.
 ## Key Features
 
 - **100% On-Device Capture & Extraction (`NotificationListenerService` + Room):**
